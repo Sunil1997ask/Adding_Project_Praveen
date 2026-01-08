@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.8.xsd">
+
+    <changeSet id="1" author="your-name">
+        <createTable tableName="branches_ifsc_code">
+            <column name="branch_id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="branch_name" type="varchar(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="ifsc_code" type="varchar(20)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="your-name">
+        <insert tableName="branches_ifsc_code">
+            <column name="branch_name" value="Coimbatore Ramanathapuram"/>
+            <column name="ifsc_code" value="ICIC0000016"/>
+        </insert>
+        <insert tableName="branches_ifsc_code">
+            <column name="branch_name" value="Coimbatore R.S.Puram"/>
+            <column name="ifsc_code" value="ICIC0000342"/>
+        </insert>
+        <insert tableName="branches_ifsc_code">
+            <column name="branch_name" value="Coimbatore saravanampatti"/>
+            <column name="ifsc_code" value="ICIC0002189"/>
+        </insert>
+        <insert tableName="branches_ifsc_code">
+            <column name="branch_name" value="Coimbatore Gandhipuram"/>
+            <column name="ifsc_code" value="ICIC0007307"/>
+        </insert>
+        <insert tableName="branches_ifsc_code">
+            <column name="branch_name" value="Coimbatore Singanallur"/>
+            <column name="ifsc_code" value="ICIC0007737"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
